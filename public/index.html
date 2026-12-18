@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maison Nette — Ménage à domicile</title>
+  <style>
+    :root {
+      --vert: #2f7d6d;
+      --vert-clair: #e8f3f0;
+      --texte: #1f2a2e;
+      --gris: #5c6b70;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--texte);
+      line-height: 1.5;
+      background: #fbfcfc;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #e3e8ea;
+      background: #fff;
+    }
+    .logo { font-weight: 700; font-size: 1.25rem; color: var(--vert); }
+    nav a { margin-left: 1.5rem; color: var(--gris); text-decoration: none; }
+    nav a:hover { color: var(--vert); }
+    .hero {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: var(--vert-clair);
+    }
+    .hero h1 { font-size: 2.2rem; margin: 0 0 .5rem; }
+    .hero p { color: var(--gris); max-width: 560px; margin: 0 auto 1.5rem; }
+    .btn {
+      display: inline-block;
+      background: var(--vert);
+      color: #fff;
+      border: none;
+      padding: .8rem 1.6rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #256558; }
+    section { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
+    h2 { text-align: center; margin-top: 0; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .carte {
+      background: #fff;
+      border: 1px solid #e3e8ea;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .carte h3 { margin: 0 0 .25rem; }
+    .prix { color: var(--vert); font-weight: 700; font-size: 1.2rem; }
+    .carte p { color: var(--gris); margin: .5rem 0 0; }
+    form {
+      background: #fff;
+      border: 1px solid #e3e8ea;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1rem;
+    }
+    label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+    input, select {
+      padding: .65rem;
+      border: 1px solid #cfd8db;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .total { text-align: right; color: var(--gris); }
+    .total strong { color: var(--texte); }
+    .piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    #message { text-align: center; font-weight: 600; min-height: 1.5em; }
+    #message.ok { color: var(--vert); }
+    #message.erreur { color: #b3261e; }
+    footer { text-align: center; color: var(--gris); padding: 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Maison Nette</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#reserver">Réserver</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Votre maison propre, sans effort</h1>
+    <p>Des intervenants de confiance pour le ménage à domicile, ponctuel ou régulier. Réservez en moins d'une minute.</p>
+    <a class="btn" href="#reserver">Réserver un ménage</a>
+  </div>
+
+  <section id="services">
+    <h2>Nos services</h2>
+    <div class="services">
+      <div class="carte">
+        <h3>Ménage régulier</h3>
+        <div class="prix">25 $ / heure</div>
+        <p>Dépoussiérage, sols, cuisine et salle de bain, chaque semaine ou toutes les deux semaines.</p>
+      </div>
+      <div class="carte">
+        <h3>Grand ménage</h3>
+        <div class="prix">35 $ / heure</div>
+        <p>Nettoyage en profondeur : fours, plinthes, intérieur des placards, vitres.</p>
+      </div>
+      <div class="carte">
+        <h3>Fin de bail</h3>
+        <div class="prix">40 $ / heure</div>
+        <p>Logement remis à neuf avant votre départ ou votre emménagement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserver">
+    <h2>Réserver</h2>
+    <form id="form">
+      <label>Nom complet
+        <input name="nom" required />
+      </label>
+      <label>Téléphone
+        <input name="telephone" type="tel" required />
+      </label>
+      <label>Adresse
+        <input name="adresse" required />
+      </label>
+      <label>Service
+        <select name="service" required>
+          <option value="Ménage régulier" data-prix="25">Ménage régulier — 25 $/h</option>
+          <option value="Grand ménage" data-prix="35">Grand ménage — 35 $/h</option>
+          <option value="Fin de bail" data-prix="40">Fin de bail — 40 $/h</option>
+        </select>
+      </label>
+      <div class="ligne">
+        <label>Date
+          <input name="date" type="date" required />
+        </label>
+        <label>Durée (heures)
+          <input name="heures" type="number" min="2" max="8" value="3" required />
+        </label>
+      </div>
+      <div class="piege" aria-hidden="true">
+        <label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="total">Total estimé : <strong id="total">75 $</strong></div>
+      <button class="btn" type="submit">Confirmer la réservation</button>
+      <div id="message"></div>
+    </form>
+  </section>
+
+  <footer>© 2026 Maison Nette · Ménage à domicile</footer>
+
+  <script>
+    // URL de votre Web App Google Apps Script (voir README.md), qui se termine par /exec
+    const URL_SHEET = "https://script.google.com/macros/s/AKfycbysx0eW4HX2kKnWv2WmbSBM8tr93AO-7ZRS-869YWHp_t1XJ6uaEQxmGHlo-bfkGa4/exec";
+
+    const form = document.getElementById("form");
+    const totalEl = document.getElementById("total");
+    const message = document.getElementById("message");
+
+    // Pas de réservation dans le passé
+    form.date.min = new Date().toISOString().split("T")[0];
+
+    function majTotal() {
+      const prix = Number(form.service.selectedOptions[0].dataset.prix);
+      const heures = Number(form.heures.value) || 0;
+      totalEl.textContent = prix * heures + " $";
+    }
+    form.service.addEventListener("change", majTotal);
+    form.heures.addEventListener("input", majTotal);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      message.className = "";
+      if (!URL_SHEET.startsWith("https://script.google.com/")) {
+        message.className = "erreur";
+        message.textContent = "Le site n'est pas encore relié au Google Sheet : renseignez URL_SHEET (voir README.md).";
+        return;
+      }
+      message.textContent = "Envoi…";
+      const bouton = form.querySelector("button");
+      bouton.disabled = true;
+      try {
+        // Corps encodé comme un formulaire classique, sans en-tête personnalisé : évite le blocage CORS.
+        const res = await fetch(URL_SHEET, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+        const json = await res.json();
+        if (!res.ok || json.error) throw new Error(json.error || "Erreur, merci de réessayer.");
+        message.className = "ok";
+        message.textContent = `Merci ${json.nom} ! Votre ménage est réservé le ${json.date}. Nous vous appellerons pour confirmer.`;
+        form.reset();
+        majTotal();
+      } catch (err) {
+        message.className = "erreur";
+        message.textContent = err.message === "Failed to fetch" ? "Impossible d'envoyer la réservation. Vérifiez votre connexion." : err.message;
+      } finally {
+        bouton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

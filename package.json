@@ -1,0 +1,9 @@
+{
+  "name": "menage-a-domicile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site statique de réservation de ménage à domicile (GitHub Pages + Google Sheets)",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --directory public"
+  }
+}

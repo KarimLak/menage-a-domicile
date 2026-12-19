@@ -46,6 +46,6 @@ Le site est à jour une minute plus tard, à la même adresse. Le suivi des publ
 
 ## Limites à connaître
 
-- L'URL Apps Script est publique. Un champ caché (« piège ») bloque les robots simples.
-- Un compte Gmail gratuit envoie environ 100 emails par jour. Mettez `ENVOYER_EMAIL = false` dans le script pour ne plus en recevoir.
+- L'URL Apps Script est publique. Un champ caché (« piège ») bloque les robots simples, et le script limite les envois en rafale : 20 réservations par heure au total et 3 par numéro de téléphone sur 6 heures (`MAX_PAR_HEURE` et `MAX_PAR_TELEPHONE` en haut du script).
+- Un compte Gmail gratuit envoie environ 100 emails par jour. Le script garde 10 emails de réserve (`EMAILS_DE_RESERVE`). Si le quota est épuisé, la réservation est quand même enregistrée dans le Sheet, sans email. Mettez `ENVOYER_EMAIL = false` dans le script pour ne plus en recevoir.
 - Les prix sont définis à deux endroits : `public/index.html` (pour l'affichage) et `google-apps-script.js` (pour le total enregistré).
